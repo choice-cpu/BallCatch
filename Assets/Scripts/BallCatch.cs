@@ -1,14 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+
 public class BallCatch : MonoBehaviour
 {
     public float speed = 8;
     public float ballSpeed = 4;
-    float score;
+
+    float score = 0;
     Transform player;
     GameObject ball;
     Text text;
+
     void Start()
     {
         player = GameObject.CreatePrimitive(PrimitiveType.Cube).transform;
@@ -19,6 +22,7 @@ public class BallCatch : MonoBehaviour
         Spawn();
         text = MakeText();
     }
+
     void Update()
     {
         Keyboard key = Keyboard.current;
@@ -41,10 +45,12 @@ public class BallCatch : MonoBehaviour
             Spawn();
         }
     }
+
     void Spawn()
     {
         ball.transform.position = new Vector3(Random.Range(-7, 7), 5, 0);
     }
+
     Text MakeText()
     {
         GameObject canvas = new GameObject("Canvas");
