@@ -34,7 +34,7 @@ public class BallCatch : MonoBehaviour
             text.text = "Score " + score;
             Spawn();
         }
-        if (ball.transform.position.y < -4.5f)
+        if (ball.transform.position.y < -4f)
         {
             score = 0;
             text.text = "Score 0";
